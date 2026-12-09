@@ -4,10 +4,24 @@
 #
 ###############################################################
 
+ifeq ($(MSYSTEM),UCRT64)
+OSDIR:=windows
+ARM_SDK_PREFIX:=tools/windows/xpack-arm-none-eabi-gcc-10.3.1-2.3/bin/arm-none-eabi-
+# the SITL bootloader needs a POSIX host, only Cygwin provides that on Windows
+MCU_NOBUILD:=SITL_CAN
+CP:=cp
+DSEP:=/
+NUL:=/dev/null
+MKDIR:=mkdir
+RM:=rm
+CUT:=cut
+FGREP:=fgrep
+else
 
 ifeq ($(OS),Windows_NT)
 OSDIR:=windows
 ARM_SDK_PREFIX:=tools/windows/xpack-arm-none-eabi-gcc-10.3.1-2.3/bin/arm-none-eabi-
+MCU_NOBUILD:=SITL_CAN
 SHELL:=cmd.exe
 CP:=tools\\windows\\make\\bin\\cp
 DSEP:=\\
@@ -43,6 +57,7 @@ MKDIR:=mkdir
 RM:=rm
 CUT:=cut
 FGREP:=fgrep
+endif
 endif
 endif
 
